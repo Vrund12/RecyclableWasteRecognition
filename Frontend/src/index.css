@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Syne:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --bg:            #0d0d1a;
+  --surface:       #12122b;
+  --card:          #161630;
+  --border:        #1f1f42;
+  --border2:       #2a2a58;
+  --cyan:          #00e5ff;
+  --cyan-glow:     rgba(0, 229, 255, 0.15);
+  --cyan-dim:      rgba(0, 229, 255, 0.07);
+  --violet:        #a78bfa;
+  --violet-glow:   rgba(167, 139, 250, 0.18);
+  --orange:        #fb923c;
+  --orange-glow:   rgba(251, 146, 60, 0.18);
+  --emerald:       #34d399;
+  --emerald-glow:  rgba(52, 211, 153, 0.15);
+  --red:           #f87171;
+  --red-glow:      rgba(248, 113, 113, 0.15);
+  --text:          #e2e8f8;
+  --text2:         #7b82b0;
+  --text3:         #3d4270;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar        { width: 3px; background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border2); border-radius: 4px; }
+
+/* ── Keyframe animations ── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.15; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0   rgba(0, 229, 255, 0.35); }
+  70%  { box-shadow: 0 0 0 8px rgba(0, 229, 255, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(0, 229, 255, 0); }
+}
+
+/* ── Animation utility classes ── */
+.animate-blink      { animation: blink 1s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulseRing 3s ease infinite; }
+.animate-fade-up    { animation: fadeUp 0.35s ease both; }
+
+/* ── Font family shorthands ── */
+.font-mono-ibm { font-family: 'IBM Plex Mono', monospace; }
+.font-syne     { font-family: 'Syne', sans-serif; }
